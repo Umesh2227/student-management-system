@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Edit Attendance{% endblock %}
+
+{% block body %}
+<h3 class="text-center">Edit Attendance Entry</h3>
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <form method="post">
+      <div class="form-group">
+        <label for="attendance">Attended Classes</label>
+        <input type="number" name="attendance" id="attendance" class="form-control" value="{{ entry.attendance }}" required>
+      </div>
+      <div class="form-group">
+        <label for="total_classes">Total Classes</label>
+        <input type="number" name="total_classes" id="total_classes" class="form-control" value="{{ entry.total_classes or '' }}" required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Save</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

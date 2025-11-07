@@ -1,0 +1,319 @@
+{% extends 'basic.html' %}
+{% block title %}
+About Us
+{% endblock title %}
+{% block about %}
+menu-active
+{% endblock about %}
+
+{% block style %}
+<style>
+	/* Page-specific About styles */
+	.about-hero {
+		background: linear-gradient(rgba(6,12,34,0.6), rgba(6,12,34,0.6)), url("{{ url_for('static', filename='images/bg1.jpg') }}") center/cover no-repeat;
+		color: #fff;
+		padding: 140px 0 60px; /* increased top padding to clear fixed header */
+		min-height: 320px;
+		display: flex;
+		align-items: center;
+	}
+
+	.about-hero .container { position: relative; z-index: 2; }
+
+	.about-hero h1 {
+		font-size: 42px;
+		letter-spacing: 1px;
+		font-weight: 700;
+		text-shadow: 0 6px 20px rgba(2,6,23,0.6);
+		color: #f82249; /* accent color for main headline */
+	}
+
+	.about-card { 
+		border-radius: 16px; 
+		overflow: visible; 
+		margin-top: 70px; /* Increased space for the avatar */
+		height: 100%; /* Ensure consistent height */
+		background: #fff;
+		position: relative;
+	}
+
+	.team-avatar {
+		width: 140px; height: 140px; border-radius: 50%;
+		object-fit: cover; border: 6px solid #fff; 
+		box-shadow: 0 8px 30px rgba(6,12,34,0.2);
+		margin-top: -70px; background: #fff;
+		display: block; margin-left: auto; margin-right: auto;
+		position: relative; /* Ensure proper stacking */
+		z-index: 2; /* Keep avatar above card */
+	}
+
+	/* Ensure consistent card heights and spacing */
+	.team-row {
+		margin-top: -20px; /* Pull row up to compensate for increased card margin */
+	}
+
+	.stats .stat { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 6px 20px rgba(2,6,23,0.08); }
+
+	.mission { background: linear-gradient(90deg,#f6f7fd,#fff); border-radius: 14px; padding: 30px; }
+
+	.cta { background: #0e1b4d; color: #fff; padding: 30px; border-radius: 14px; }
+
+	/* Contact Modal Styles */
+	.contact-modal {
+		display: none;
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: rgba(0,0,0,0.9);
+		z-index: 9999;
+		opacity: 0;
+		transition: opacity 0.3s ease;
+		padding: 20px;
+		overflow-y: auto; /* Enable vertical scrolling */
+	}
+
+	.contact-modal.show {
+		display: flex;
+		opacity: 1;
+	}
+
+	.contact-modal-content {
+		margin: 20px auto;
+		background: white;
+		padding: 25px;
+		border-radius: 16px;
+		position: relative;
+		box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+		max-width: min(450px, 90%); /* Reduced max-width */
+		width: 100%;
+		text-align: center;
+		min-height: min-content;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.contact-modal-image-container {
+		width: 100%;
+		max-width: 350px; /* Fixed maximum width for QR code */
+		margin: 15px auto;
+		padding: 10px;
+		background: #fff;
+	}
+
+	.contact-modal img {
+		width: 100%;
+		height: auto;
+		border-radius: 8px;
+		display: block;
+		margin: 0 auto;
+		object-fit: contain; /* Maintain aspect ratio */
+	}
+
+	.modal-title {
+		font-size: 22px;
+		margin-bottom: 10px;
+	}
+
+	.scan-text {
+		font-size: 14px;
+		max-width: 280px;
+		margin: 10px auto 0;
+	}
+
+	.contact-modal .modal-title {
+		color: #0e1b4d;
+		margin-bottom: 20px;
+		font-size: 24px;
+		font-weight: 600;
+	}
+
+	.contact-modal .scan-text {
+		margin-top: 20px;
+		color: #666;
+		font-size: 16px;
+	}
+
+	.contact-modal .close-btn {
+		position: absolute;
+		top: 10px;
+		right: 15px;
+		color: #0e1b4d;
+		font-size: 28px;
+		cursor: pointer;
+		background: none;
+		border: none;
+		padding: 8px;
+		transition: color 0.2s;
+	}
+
+	.contact-modal .close-btn:hover {
+		color: #f82249;
+	}
+
+	@media (max-width: 576px) {
+		.contact-modal-content {
+			padding: 20px;
+		}
+		.modal-title {
+			font-size: 20px;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.about-hero { padding: 110px 0 30px; }
+		.about-hero h1 { font-size: 28px; text-shadow: 0 4px 16px rgba(2,6,23,0.6); }
+		.about-hero p.lead { text-shadow: 0 3px 12px rgba(2,6,23,0.5); }
+		.team-avatar { width: 90px; height: 90px; margin-top: -45px; }
+	}
+</style>
+{% endblock style %}
+
+{% block body %}
+
+<!-- Hero -->
+<section class="about-hero text-center" data-aos="fade-up">
+	<div class="container">
+		<h1 class="mb-3">We build tools for smarter student management</h1>
+		<p class="lead mb-4">A lightweight, secure and user-friendly Student Management System built by students for students.</p>
+		<a href="#team" class="btn btn-outline-light btn-lg">Meet the Team</a>
+	</div>
+</section>
+
+<!-- Mission + Stats -->
+<section class="py-5">
+	<div class="container">
+		<div class="row g-4 align-items-center">
+			<div class="col-lg-6" data-aos="fade-right">
+				<div class="mission">
+					<h3 class="mb-3">Our Mission</h3>
+					<p class="mb-3">To simplify academic administration with clear, reliable, and accessible software that reduces manual work and helps educators focus on students.</p>
+					<ul class="mb-0">
+						<li>Easy attendance management</li>
+						<li>Organized student records</li>
+						<li>Department-wise reporting and insights</li>
+					</ul>
+				</div>
+			</div>
+			<div class="col-lg-6" data-aos="fade-left">
+				<div class="row g-3 stats">
+					<div class="col-6">
+						<div class="stat text-center">
+							<h2 class="mb-1">4</h2>
+							<p class="mb-0 text-muted">Team Members</p>
+						</div>
+					</div>
+					<div class="col-6">
+						<div class="stat text-center">
+							<h2 class="mb-1">100+</h2>
+							<p class="mb-0 text-muted">Features Planned</p>
+						</div>
+					</div>
+					<div class="col-6">
+						<div class="stat text-center">
+							<h2 class="mb-1">1</h2>
+							<p class="mb-0 text-muted">College Project</p>
+						</div>
+					</div>
+					<div class="col-6">
+						<div class="stat text-center">
+							<h2 class="mb-1">100%</h2>
+							<p class="mb-0 text-muted">Student Focused</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Team -->
+<section id="team" class="py-5 bg-light">
+	<div class="container">
+		<div class="section-header">
+			<h2>Our Team</h2>
+			<p>Talented students who built this project together</p>
+		</div>
+
+		<div class="row justify-content-center gy-4 team-row">
+			{% for member in ['Umesh','Sambhaji','Sumit','Rayyan'] %}
+			<div class="col-md-6 col-lg-3" data-aos="zoom-in">
+				<div class="card about-card text-center border-0 shadow-sm">
+					<div class="card-body px-4 pb-4 pt-2">
+						<img src="{{ url_for('static', filename='images/' + member.lower() + '.jpeg') }}" 
+							alt="{{ member }}'s photo" class="team-avatar"
+							onerror="this.src='{{ url_for('static', filename='images/users.png') }}'>
+						<h5 class="mt-4 mb-2">{{ member }}</h5>
+						<p class="text-muted mb-3">Developer</p>
+						<p class="small mb-0">Committed to building a reliable and easy-to-use student management experience.</p>
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+
+		<div class="row mt-5">
+			<div class="col-md-8 offset-md-2" data-aos="fade-up">
+				<div class="cta text-center">
+					<h4>Want to contribute or improve this project?</h4>
+					<p class="mb-3">We welcome ideas, bug reports, and pull requests. This project is built by students and improved by the community.</p>
+					<button class="btn btn-outline-light" onclick="showContactModal()">Get in Touch</button>
+				</div>
+
+				<!-- Contact Modal -->
+				<div id="contactModal" class="contact-modal">
+					<div class="contact-modal-content">
+						<button class="close-btn" onclick="hideContactModal()">&times;</button>
+						<h3 class="modal-title">Scan to Connect</h3>
+						<div class="contact-modal-image-container">
+							<img src="{{ url_for('static', filename='images/get in touch.jpeg') }}" 
+								alt="Contact Information QR Code">
+						</div>
+						<p class="scan-text">Open your phone's camera and point it at the QR code to connect with us</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Modal JavaScript -->
+<script>
+function showContactModal() {
+	const modal = document.getElementById('contactModal');
+	modal.classList.add('show');
+	// Prevent body scrolling when modal is open
+	document.body.style.overflow = 'hidden';
+}
+
+function hideContactModal() {
+	const modal = document.getElementById('contactModal');
+	modal.classList.remove('show');
+	// Restore body scrolling
+	document.body.style.overflow = '';
+}
+
+// Close modal when clicking outside the image
+document.getElementById('contactModal').addEventListener('click', function(e) {
+	if (e.target === this) {
+		hideContactModal();
+	}
+});
+
+// Close modal on escape key
+document.addEventListener('keydown', function(e) {
+	if (e.key === 'Escape' && document.getElementById('contactModal').classList.contains('show')) {
+		hideContactModal();
+	}
+});
+</script>
+
+<section class="py-3 text-center">
+	<div class="container">
+		<p class="text-muted small mb-0">&copy; 2025 BKEC | Built with teamwork and dedication.</p>
+	</div>
+</section>
+
+{% endblock body %}

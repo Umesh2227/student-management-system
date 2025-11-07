@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% block title %}
+Add Attendance
+{% endblock title %}
+
+{% block body %}
+<h3 class="text-center"><span>Add Attendance Details</span></h3>
+
+{% with messages=get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<div class="alert alert-{{category}} alert-dismissible fade show" role="alert">
+    {{message}}
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<br>
+<div class="container">
+    <div class="row">
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <form action="/addattendance" method="post" id="attendanceForm">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="rollno">Student Roll No</label>
+                            <select class="form-control" id="rollno" name="rollno" required>
+                                <option value="">Select Roll No</option>
+                                {% for student in students %}
+                                <option value="{{student.rollno}}">{{student.rollno}} - {{student.sname}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="total_classes">Total Classes</label>
+                            <input type="number" class="form-control" name="total_classes" id="total_classes" min="1" required>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="attended_classes">Classes Attended</label>
+                            <input type="number" class="form-control" name="attended_classes" id="attended_classes" min="0" required>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Attendance Percentage</label>
+                            <input type="text" class="form-control" id="percentage" readonly>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Status</label>
+                            <input type="text" class="form-control" id="status" readonly>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <button type="submit" class="btn btn-primary btn-block">Save Attendance</button>
+            </form>
+
+            <br>
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5>Current Attendance Records</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Present</th>
+                                    <th>Total</th>
+                                    <th>Percentage</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in students %}
+                                {% if student.attendance_info %}
+                                <tr>
+                                    <td>{{student.rollno}}</td>
+                                    <td>{{student.sname}}</td>
+                                    <td>{{student.attendance_info.present}}</td>
+                                    <td>{{student.attendance_info.total}}</td>
+                                    <td>{{student.attendance_info.percent}}%</td>
+                                    <td>
+                                        {% if student.attendance_info.eligible %}
+                                        <span class="badge bg-success">Eligible</span>
+                                        {% else %}
+                                        <span class="badge bg-danger">Not Eligible</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endif %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+</div>
+
+<script>
+// Auto-calculate percentage when either classes input changes
+document.getElementById('total_classes').addEventListener('input', calculatePercentage);
+document.getElementById('attended_classes').addEventListener('input', calculatePercentage);
+
+function calculatePercentage() {
+    const total = parseInt(document.getElementById('total_classes').value) || 0;
+    const attended = parseInt(document.getElementById('attended_classes').value) || 0;
+    
+    if (total > 0 && attended <= total) {
+        const percentage = (attended / total * 100).toFixed(2);
+        document.getElementById('percentage').value = percentage + '%';
+        
+        // Set status based on percentage
+        const status = percentage >= 75 ? 'Eligible' : 'Not Eligible';
+        document.getElementById('status').value = status;
+        
+        // Visual feedback
+        document.getElementById('status').style.color = percentage >= 75 ? 'green' : 'red';
+    } else {
+        document.getElementById('percentage').value = '';
+        document.getElementById('status').value = '';
+    }
+}
+
+// Form validation
+document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+    const total = parseInt(document.getElementById('total_classes').value);
+    const attended = parseInt(document.getElementById('attended_classes').value);
+    
+    if (attended > total) {
+        e.preventDefault();
+        alert('Attended classes cannot be more than total classes');
+    }
+});
+</script>
+
+{% endblock body %}

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}
+Student Details
+{% endblock title %}
+
+
+
+{% block body %}
+ <h3 class="text-center"><span>Student Details</span> </h3>
+  
+  <div class="text-center text-muted"><small>Basavakalyan Engineering College</small></div>
+<div class="mb-3 text-right">
+  <a href="{{ url_for('export_csv') }}" class="btn btn-success">Export CSV (with Grade & Report)</a>
+</div>
+{% with messages=get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+
+<div class="alert alert-{{category}} alert-dismissible fade show" role="alert">
+    {{message}}
+
+
+</div>
+  {% endfor %}
+  {% endif %}
+  {% endwith %}
+<br>
+
+
+<table class="table table-sm" style="table-layout:fixed; word-wrap:break-word;">
+  <colgroup>
+    <col style="width:5%">  <!-- SID -->
+    <col style="width:12%"> <!-- ROLL -->
+    <col style="width:12%"> <!-- USN -->
+    <col style="width:6%">  <!-- SEM -->
+    <col style="width:8%">  <!-- GENDER -->
+    <col style="width:12%"> <!-- BRANCH -->
+    <col style="width:15%"> <!-- EMAIL -->
+    <col style="width:8%">  <!-- NUMBER -->
+    <col style="width:15%"> <!-- ADDRESS -->
+    <col style="width:7%">  <!-- EDIT -->
+    <col style="width:8%">  <!-- DELETE -->
+  </colgroup>
+  <thead class="thead-light">
+    <tr>
+      <th scope="col">SID</th>
+      <th scope="col">ROLL NUMBER</th>
+      <th scope="col">USN</th>
+      <th scope="col">SEM</th>
+      <th scope="col">GENDER</th>
+      <th scope="col">BRANCH</th>
+      <th scope="col">EMAIL</th>
+      <th scope="col">NUMBER</th>
+      <th scope="col">ADDRESS</th>
+      <th scope="col">EDIT</th>
+      <th scope="col">DELETE</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for post in query %}
+    <tr>
+      <th scope="row">{{post.id}}</th>
+      <td>{{post.rollno}}</td>
+      <td>{{post.usn or ''}}</td>
+      <td>{{post.sem}}</td>
+      <td>{{post.gender}}</td>
+      <td>{{post.branch}}</td>
+      <td>{{post.email}}</td>
+      <td>{{post.number}}</td>
+      <td style="white-space:normal; overflow-wrap:break-word;">{{post.address}}</td>
+      <td>
+        <a href="/edit/{{post.id}}" class="btn btn-sm btn-primary">Edit</a>
+      </td>
+      <td>
+        <a href="/delete/{{post.id}}"><button onclick="return confirm('Are you sure to Delete data');" class="btn btn-danger">Delete</button></a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+
+
+
+
+
+{% endblock body %}

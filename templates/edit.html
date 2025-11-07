@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
+
+    <title>Edit</title>
+  </head>
+<body>
+
+
+ <h3 class="text-center"><span>Edit Student Details</span> </h3>
+  <div class="text-center text-muted"><small>Basavakalyan Engineering College</small></div>
+<div class="container mt-3">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card border-info mb-3">
+        <div class="card-header bg-info text-white">Attendance Summary</div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-sm-4 text-center">
+              <h5>{{ attendance.percent if attendance else '0.0' }}%</h5>
+              <small class="text-muted">Attendance %</small>
+            </div>
+            <div class="col-sm-4 text-center">
+              <h5>{{ attendance.grade if attendance else 'N/A' }}</h5>
+              <small class="text-muted">Grade</small>
+            </div>
+            <div class="col-sm-4 text-center">
+              <h5>{{ 'Eligible' if attendance and attendance.eligible else 'Not Eligible' }}</h5>
+              <small class="text-muted">Exam Status</small>
+            </div>
+          </div>
+          <hr>
+          <p class="mb-0">Present: {{ attendance.present if attendance else 0 }} / {{ attendance.total if attendance else 0 }}</p>
+          <p class="mb-0 text-muted">Remarks: {{ attendance and (('Maintain consistency.' if attendance.eligible else 'Advise counseling and remedial classes.')) }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="container mt-2">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <a href="{{ url_for('student_report', id=posts.id) }}" class="btn btn-primary btn-block" target="_blank">Generate PDF Report</a>
+    </div>
+  </div>
+</div>
+  
+{% with messages=get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+
+<div class="alert alert-{{category}} alert-dismissible fade show" role="alert">
+    {{message}}
+
+
+</div>
+  {% endfor %}
+  {% endif %}
+  {% endwith %}
+<br>
+<div class="container">
+
+<div class="row">
+
+<div class="col-md-4"></div>
+<div class="col-md-4">
+
+<form action="/edit/{{posts.id}}" method="post">
+<div class="form-group">
+
+<label for="rollno">Roll Number</label>
+<input type="text" class="form-control" name="rollno" id="rollno" value="{{posts.rollno}}" >
+</div>
+<br>
+<div class="form-group">
+
+<label for="usn">USN</label>
+<input type="text" class="form-control" name="usn" id="usn" value="{{posts.usn or ''}}" >
+</div>
+<br>
+<div class="form-group">
+
+<label for="sname">Student Name</label>
+<input type="text" class="form-control" name="sname" id="sname" value="{{posts.sname}}" >
+</div>
+<br>
+<div class="form-group">
+
+<label for="sem">Sem</label>
+<input type="number" class="form-control" name="sem" id="sem" value="{{posts.sem}}" >
+</div>
+<br>
+<div class="form-group">                          
+<select  class="form-control" id="gender" name="gender"   required>
+        <option selected>{{posts.gender}}</option>
+    
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+       
+      </select>
+ </div>
+<br>
+
+<div class="form-group">                          
+<select class="form-control" id="branch" name="branch"   required>
+        <option selected>{{posts.branch}}</option>
+        {% for d in dept  %}
+        <option value="{{d.branch}}">{{d.branch}}</option>
+        {% endfor %}
+      </select>
+ </div>
+<br>
+<div class="form-group">
+
+<label for="email">Email</label>
+<input type="email" class="form-control" name="email" id="email" value="{{posts.email}}" >
+</div>
+<br>
+<div class="form-group">
+<label for="num">Phone Number</label>
+<input type="number" class="form-control" name="num" id="num" value="{{posts.number}}" >
+</div>
+<br>
+
+<div class="form-group">
+<label for="address">Address</label>
+<input type="text" class="form-control" name="address" id="address" value="{{posts.address}}">
+</div>
+<br>
+<div class="form-group">
+<label for="prev_result">Previous Sem Result</label>
+<select class="form-control" name="prev_result" id="prev_result">
+  <option value="">Select</option>
+  <option value="Pass" {% if posts.prev_sem_result == 'Pass' %}selected{% endif %}>Pass</option>
+  <option value="Fail" {% if posts.prev_sem_result == 'Fail' %}selected{% endif %}>Fail</option>
+</select>
+</div>
+<br>
+<div class="form-group" id="backlogs_group" style="display:none;">
+<label for="backlogs">Backlog Details</label>
+<textarea class="form-control" name="backlogs" id="backlogs" placeholder="If failed, list backlog subjects / details">{{ posts.backlogs or '' }}</textarea>
+</div>
+<br>
+  
+  <button type="submit" class="btn btn-primary btn-block">Submit Record</button>
+</form>
+<br>
+<br>
+
+</div>
+
+<div class="col-md-4"></div>
+
+</div>
+</div>
+</div>
+
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: jQuery and Bootstrap Bundle (includes Popper) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx" crossorigin="anonymous"></script>
+
+    <!-- Option 2: jQuery, Popper.js, and Bootstrap JS
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.min.js" integrity="sha384-w1Q4orYjBQndcko6MimVbzY0tgp4pWB4lZ7lr30WKz0vr/aWKhXdBNmNb5D92v7s" crossorigin="anonymous"></script>
+    -->
+  </body>
+  <script>
+document.addEventListener('DOMContentLoaded', function(){
+  var prev = document.getElementById('prev_result');
+  var bg = document.getElementById('backlogs_group');
+  var bb = document.getElementById('backlogs');
+  function toggle() {
+    if (prev.value === 'Fail') { bg.style.display = 'block'; bb.required = true; }
+    else { bg.style.display = 'none'; bb.required = false; }
+  }
+  prev.addEventListener('change', toggle);
+  toggle();
+});
+</script>
+</html>

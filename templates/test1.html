@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sound Test</title>
+</head>
+<body>
+  <audio src="click.mp3"> hii</audio>
+  <button id="testBtn">Test Sound</button>
+  <script>
+    const clickAudio = new Audio('/static/assets/sounds/click.mp3');
+    document.getElementById('testBtn').addEventListener('click', function() {
+      clickAudio.currentTime = 0;
+      clickAudio.play();
+
+    });
+  </script>
+</body>
+</html>
